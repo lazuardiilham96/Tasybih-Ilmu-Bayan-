@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوسيلة التعليمية التفاعلية: عَالَمُ التَّشْبِيْهِ فِي عِلْمِ البَلَاغَةِ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal, Cairo & Amiri (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tone.js for sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        :root {
+            --pixar-blue: #2563eb;
+            --pixar-sky: #38bdf8;
+            --pixar-gold: #f59e0b;
+            --pixar-coral: #f43f5e;
+            --pixar-emerald: #10b981;
+            --pixar-purple: #8b5cf6;
+            --pixar-cream: #fffbeb;
+        }
+
+        body {
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            font-size: 1.25rem;
+            line-height: 1.7;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #ede9fe 100%);
+            background-attachment: fixed;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-pixar {
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            font-weight: 700;
+        }
+
+        .font-arab-classic {
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            line-height: 1.9;
+        }
+
+        /* 3D Pixar Clay/Glossy Card Styling */
+        .pixar-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 28px;
+            box-shadow: 
+                0 14px 28px -6px rgba(15, 23, 42, 0.12),
+                0 4px 10px -2px rgba(15, 23, 42, 0.06),
+                inset 0 4px 8px rgba(255, 255, 255, 0.9),
+                inset 0 -4px 8px rgba(148, 163, 184, 0.15);
+            border: 3px solid rgba(255, 255, 255, 0.85);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .pixar-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 20px 35px -8px rgba(15, 23, 42, 0.16),
+                inset 0 4px 10px rgba(255, 255, 255, 1);
+        }
+
+        /* 3D Squishy Pixar Buttons */
+        .pixar-btn {
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            border-radius: 20px;
+            position: relative;
+            transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 
+                0 6px 0 var(--btn-shadow, #1d4ed8),
+                0 10px 18px rgba(0, 0, 0, 0.15),
+                inset 0 3px 5px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .pixar-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .pixar-btn:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 2px 0 var(--btn-shadow, #1d4ed8),
+                0 4px 8px rgba(0, 0, 0, 0.15),
+                inset 0 2px 4px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-blue { background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%); --btn-shadow: #1e40af; color: white; }
+        .btn-gold { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); --btn-shadow: #92400e; color: white; }
+        .btn-emerald { background: linear-gradient(180deg, #34d399 0%, #059669 100%); --btn-shadow: #065f46; color: white; }
+        .btn-coral { background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); --btn-shadow: #9f1239; color: white; }
+        .btn-purple { background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%); --btn-shadow: #5b21b6; color: white; }
+        .btn-slate { background: linear-gradient(180deg, #94a3b8 0%, #475569 100%); --btn-shadow: #1e293b; color: white; }
+
+        /* Floating 3D Cloud & Orb Decorations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .animate-float-delay {
+            animation: floatSlow 6s ease-in-out 2s infinite;
+        }
+
+        /* Active Nav Tab */
+        .nav-pill.active {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3), inset 0 3px 6px rgba(255,255,255,0.7);
+            outline: 3px solid rgba(255, 255, 255, 0.9);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 10px; border: 2px solid #f1f5f9; }
+        ::-webkit-scrollbar-thumb:hover { background: #60a5fa; }
+
+        /* Game Word Chip */
+        .word-chip {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 5px 0 #cbd5e1, 0 6px 12px rgba(0,0,0,0.08);
+        }
+        .word-chip:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #cbd5e1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-amber-300 selection:text-slate-900">
+
+    <!-- Decorative 3D Background Floating Elements -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-16 -right-16 w-72 h-72 rounded-full bg-gradient-to-br from-sky-300/40 to-blue-400/20 blur-xl animate-float"></div>
+        <div class="absolute top-1/3 -left-20 w-80 h-80 rounded-full bg-gradient-to-br from-amber-300/40 to-orange-400/20 blur-xl animate-float-delay"></div>
+        <div class="absolute -bottom-20 right-1/4 w-96 h-96 rounded-full bg-gradient-to-br from-purple-300/35 to-pink-300/20 blur-xl animate-float"></div>
+    </div>
+
+    <!-- Top Header / Hero Banner (3D Storybook Style) -->
+    <header class="relative z-10 pt-5 pb-3 px-4 max-w-6xl mx-auto w-full">
+        <div class="pixar-card bg-gradient-to-l from-blue-600 via-sky-500 to-indigo-600 p-5 md:p-7 text-white relative overflow-hidden">
+            <!-- Glossy Top Highlight -->
+            <div class="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent pointer-events-none"></div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-right">
+                    <!-- 3D Book Mascot SVG -->
+                    <div class="w-20 h-20 md:w-24 md:h-24 flex-shrink-0 bg-gradient-to-b from-amber-300 to-amber-500 rounded-3xl p-2 shadow-xl border-4 border-white/70 flex items-center justify-center animate-float">
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+                            <!-- Cute 3D Open Kitab & Magic Sparkle -->
+                            <path d="M15 30 Q32 22 50 32 Q68 22 85 30 L85 75 Q68 65 50 75 Q32 65 15 75 Z" fill="#fffbeb" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M50 32 L50 75" stroke="#f59e0b" stroke-width="3"/>
+                            <!-- Cute Pixar Eyes on Book -->
+                            <circle cx="34" cy="50" r="5" fill="#1e293b"/>
+                            <circle cx="32.5" cy="48.5" r="1.8" fill="#ffffff"/>
+                            <circle cx="66" cy="50" r="5" fill="#1e293b"/>
+                            <circle cx="64.5" cy="48.5" r="1.8" fill="#ffffff"/>
+                            <!-- Rosy Cheeks -->
+                            <ellipse cx="27" cy="56" rx="4" ry="2.5" fill="#fda4af"/>
+                            <ellipse cx="73" cy="56" rx="4" ry="2.5" fill="#fda4af"/>
+                            <!-- Happy Smile -->
+                            <path d="M45 56 Q50 61 55 56" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Floating Star -->
+                            <polygon points="50,8 53,16 61,16 55,21 57,29 50,24 43,29 45,21 39,16 47,16" fill="#fef08a" stroke="#f59e0b" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="inline-block bg-amber-400 text-slate-900 font-pixar font-bold text-xs md:text-sm px-4 py-1 rounded-full shadow-sm mb-1.5">
+                            ✨ عِلْمُ البَلَاغَةِ • Ilmu Bayan (Bab Tasybih) ✨
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight drop-shadow-md">
+                            رِحْلَةٌ فِي عَالَمِ التَّشْبِيْهِ <span class="text-amber-200">(Mengenal Tasybih)</span>
+                        </h1>
+                        <p class="text-sky-100 text-sm md:text-base mt-1 font-medium">
+                            تَعَلَّمْ فَنَّ التَّشْبِيْهِ العَرَبِيِّ — Belajar Seni Perumpamaan Sastra Arab dengan Mudah & Seru!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sound Toggle & Score Pill -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/40 text-center">
+                        <div class="text-xs text-sky-100 font-bold">نِقَاطُ الطَّالِبِ (Poin Santri)</div>
+                        <div id="global-score" class="font-pixar text-2xl font-bold text-amber-300 drop-shadow">0 ⭐</div>
+                    </div>
+                    <button id="sound-toggle" onclick="toggleSound()" title="تشغيل/إيقاف الصوت" class="pixar-btn btn-gold w-12 h-12 flex items-center justify-center text-xl">
+                        <i id="sound-icon" class="fas fa-volume-up"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Bar (6 Interactive 3D Pills) -->
+    <nav class="relative z-10 px-4 max-w-6xl mx-auto w-full my-2">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 md:gap-3">
+            <button onclick="switchTab('panduan')" id="tab-panduan" class="nav-pill pixar-btn bg-gradient-to-b from-cyan-400 to-sky-600 text-white py-3 px-3 flex flex-col items-center justify-center leading-tight text-sm md:text-base font-bold" style="--btn-shadow: #0369a1;">
+                <span><i class="fas fa-compass ml-1"></i>١. دَلِيْلُ الاِسْتِخْدَامِ</span>
+                <span class="text-[11px] font-sans font-semibold text-sky-100">Panduan Pengguna</span>
+            </button>
+            <button onclick="switchTab('tujuan')" id="tab-tujuan" class="nav-pill pixar-btn btn-emerald py-3 px-3 flex flex-col items-center justify-center leading-tight text-sm md:text-base font-bold">
+                <span><i class="fas fa-bullseye ml-1"></i>٢. الأَهْدَافُ</span>
+                <span class="text-[11px] font-sans font-semibold text-emerald-100">Tujuan Belajar</span>
+            </button>
+            <button onclick="switchTab('materi')" id="tab-materi" class="nav-pill active pixar-btn btn-blue py-3 px-3 flex flex-col items-center justify-center leading-tight text-sm md:text-base font-bold">
+                <span><i class="fas fa-book-open ml-1"></i>٣. المَادَّةُ العِلْمِيَّةُ</span>
+                <span class="text-[11px] font-sans font-semibold text-blue-100">Materi Tasybih</span>
+            </button>
+            <button onclick="switchTab('gim')" id="tab-gim" class="nav-pill pixar-btn btn-gold py-3 px-3 flex flex-col items-center justify-center leading-tight text-sm md:text-base font-bold">
+                <span><i class="fas fa-gamepad ml-1"></i>٤. الأَلْعَابُ</span>
+                <span class="text-[11px] font-sans font-semibold text-amber-100">3 Gim Seru</span>
+            </button>
+            <button onclick="switchTab('kuis')" id="tab-kuis" class="nav-pill pixar-btn btn-coral py-3 px-3 flex flex-col items-center justify-center leading-tight text-sm md:text-base font-bold">
+                <span><i class="fas fa-trophy ml-1"></i>٥. الاِخْتِبَارُ</span>
+                <span class="text-[11px] font-sans font-semibold text-rose-100">Kuis Evaluasi</span>
+            </button>
+            <button onclick="switchTab('pengembang')" id="tab-pengembang" class="nav-pill pixar-btn btn-purple py-3 px-3 flex flex-col items-center justify-center leading-tight text-sm md:text-base font-bold">
+                <span><i class="fas fa-user-graduate ml-1"></i>٦. المُطَوِّرُ</span>
+                <span class="text-[11px] font-sans font-semibold text-purple-100">Pengembang</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 flex-grow px-4 py-4 max-w-6xl mx-auto w-full">
+
+        <!-- ==================== SECTION 1: دَلِيْلُ الاِسْتِخْدَامِ (PANDUAN PENGGUNA) ==================== -->
+        <section id="sec-panduan" class="hidden space-y-6">
+            <div class="pixar-card p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-2xl shadow-md">
+                        <i class="fas fa-map-signs"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">دَلِيْلُ الاِسْتِخْدَامِ المُخْتَصَرُ <span class="text-sky-600 text-lg md:text-xl font-sans">(Panduan Singkat)</span></h2>
+                        <p class="text-slate-500 text-sm">خُطُوَاتٌ سَرِيْعَةٌ لِلتَّجَوُّلِ — Langkah mudah menggunakan media pembelajaran interaktif</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                    <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500 text-white font-pixar font-bold flex items-center justify-center text-lg mb-3 shadow">١</div>
+                        <h3 class="font-bold text-lg text-sky-900 mb-1">اِقْرَأِ الأَهْدَافَ</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">اِفْتَحْ قَائِمَةَ <b>الأَهْدَافِ</b>.<br><span class="font-sans text-xs text-slate-600">Buka menu <b>Tujuan Belajar</b> untuk mengetahui kompetensi yang akan dikuasai santri.</span></p>
+                    </div>
+                    <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-4">
+                        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-pixar font-bold flex items-center justify-center text-lg mb-3 shadow">٢</div>
+                        <h3 class="font-bold text-lg text-blue-900 mb-1">تَعَلَّمِ المَادَّةَ</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">اِفْهَمْ تَعْرِيْفَ التَّشْبِيْهِ وَأَرْكَانَهُ.<br><span class="font-sans text-xs text-slate-600">Pelajari pengertian, 4 rukun, jenis Tasybih, serta fitur <b>Lab Bedah Kalimat</b>.</span></p>
+                    </div>
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white font-pixar font-bold flex items-center justify-center text-lg mb-3 shadow">٣</div>
+                        <h3 class="font-bold text-lg text-amber-900 mb-1">اِلْعَبْ وَتَدَرَّبْ</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">جَرِّبْ ٣ أَلْعَابٍ تَعْلِيْمِيَّةٍ مُمْتِعَةٍ.<br><span class="font-sans text-xs text-slate-600">Mainkan 3 gim edukatif di menu <b>Gim</b> untuk mengasah pemahaman dan mengumpulkan bintang.</span></p>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+                        <div class="w-10 h-10 rounded-xl bg-rose-500 text-white font-pixar font-bold flex items-center justify-center text-lg mb-3 shadow">٤</div>
+                        <h3 class="font-bold text-lg text-rose-900 mb-1">أَجِبْ عَنِ الاِخْتِبَارِ</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">قَيِّمْ فَهْمَكَ مِنْ خِلَالِ ٥ أَسْئِلَةٍ.<br><span class="font-sans text-xs text-slate-600">Kerjakan 5 soal pilihan ganda di menu <b>Kuis</b> untuk melihat skor akhir secara otomatis.</span></p>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-amber-100/80 border-2 border-amber-300 rounded-2xl p-4 flex items-center gap-3">
+                    <i class="fas fa-lightbulb text-2xl text-amber-600"></i>
+                    <p class="text-sm md:text-base text-amber-950 font-medium">
+                        <b>نَصِيْحَةُ الأُسْتَاذِ (Tips Ustadz):</b> اِضْغَطْ عَلَى زِرِّ السَّمَّاعَةِ فِي الأَعْلَى لِتَفْعِيْلِ المُؤَثِّرَاتِ الصَّوْتِيَّةِ — <span class="font-sans text-sm">Klik ikon speaker di pojok kiri atas untuk mengaktifkan/mematikan efek suara interaktif!</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: الأَهْدَافُ التَّعْلِيْمِيَّةُ (TUJUAN PEMBELAJARAN) ==================== -->
+        <section id="sec-tujuan" class="hidden space-y-6">
+            <div class="pixar-card p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-md">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">الأَهْدَافُ التَّعْلِيْمِيَّةُ <span class="text-emerald-600 text-lg md:text-xl font-sans">(Tujuan Pembelajaran)</span></h2>
+                        <p class="text-slate-500 text-sm">الكَفَاءَاتُ المَطْلُوْبُ تَحْقِيْقُهَا — Target kompetensi santri setelah mempelajari materi Tasybih</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Tujuan 1 -->
+                    <div class="flex items-start gap-4 bg-gradient-to-l from-emerald-50 to-teal-50 p-5 rounded-2xl border-2 border-emerald-200 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex-shrink-0 flex items-center justify-center text-xl font-bold shadow">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg md:text-xl text-emerald-950">١. تَمْيِيْزُ أَنْوَاعِ التَّشْبِيْهِ <span class="font-sans text-sm text-emerald-700">(Mengidentifikasi Jenis-Jenis Tasybih)</span></h3>
+                            <p class="text-slate-800 mt-1">أَنْ يَتَمَكَّنَ الطَّالِبُ مِنْ تَحْدِيْدِ أَنْوَاعِ التَّشْبِيْهِ بِنَاءً عَلَى ذِكْرِ أَرْكَانِهِ أَوْ حَذْفِهَا.</p>
+                            <p class="font-sans text-sm text-slate-600 mt-1"><b>Artinya:</b> Santri mampu mengidentifikasi jenis-jenis tasybih berdasarkan rukun tasybihnya (Mursal, Mu'akkad, Mufashshal, Mujmal, Baligh, Tamtsil, dan Dhimni).</p>
+                        </div>
+                    </div>
+
+                    <!-- Tujuan 2 -->
+                    <div class="flex items-start gap-4 bg-gradient-to-l from-blue-50 to-indigo-50 p-5 rounded-2xl border-2 border-blue-200 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex-shrink-0 flex items-center justify-center text-xl font-bold shadow">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg md:text-xl text-blue-950">٢. تَحْلِيْلُ أَرْكَانِ التَّشْبِيْهِ <span class="font-sans text-sm text-blue-700">(Membedah Rukun Tasybih)</span></h3>
+                            <p class="text-slate-800 mt-1">أَنْ يَتَمَكَّنَ الطَّالِبُ مِنْ تَحْلِيْلِ أَرْكَانِ التَّشْبِيْهِ الأَرْبَعَةِ فِي الجُمَلِ وَالتَّعْبِيْرَاتِ الأَدَبِيَّةِ.</p>
+                            <p class="font-sans text-sm text-slate-600 mt-1"><b>Artinya:</b> Santri mampu membedah 4 rukun tasybih (Musyabbah, Musyabbah Bih, Adat Tasybih, dan Wajh Syabah) dalam kalimat dan ungkapan sastra Arab.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tujuan 3 -->
+                    <div class="flex items-start gap-4 bg-gradient-to-l from-amber-50 to-orange-50 p-5 rounded-2xl border-2 border-amber-200 shadow-sm">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex-shrink-0 flex items-center justify-center text-xl font-bold shadow">
+                            <i class="fas fa-pen-nib"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg md:text-xl text-amber-950">٣. إِنْشَاءُ أَمْثِلَةٍ لِلتَّشْبِيْهِ <span class="font-sans text-sm text-amber-700">(Membuat Contoh Tasybih)</span></h3>
+                            <p class="text-slate-800 mt-1">أَنْ يَتَمَكَّنَ الطَّالِبُ مِنْ صِيَاغَةِ أَمْثِلَةٍ بَلِيْغَةٍ وَجَمِيْلَةٍ لِلتَّشْبِيْهِ وَفْقَ قَوَاعِدِ عِلْمِ البَلَاغَةِ.</p>
+                            <p class="font-sans text-sm text-slate-600 mt-1"><b>Artinya:</b> Santri mampu memberikan dan menyusun contoh kalimat tasybih dengan baik dan tepat sesuai kaidah ilmu Balaghah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: المَادَّةُ العِلْمِيَّةُ (MATERI BALAGHAH) ==================== -->
+        <section id="sec-materi" class="space-y-6">
+            
+            <!-- Sub-menu Materi Pills -->
+            <div class="flex flex-wrap gap-2 justify-center bg-white/70 backdrop-blur-md p-2.5 rounded-3xl shadow-sm border border-white">
+                <button onclick="showMateriSub('pengertian')" id="subbtn-pengertian" class="sub-materi-btn pixar-btn btn-blue px-4 py-2 text-sm font-bold">١. التَّعْرِيْفُ وَالأَرْكَانُ (Pengertian & Rukun)</button>
+                <button onclick="showMateriSub('jenis')" id="subbtn-jenis" class="sub-materi-btn pixar-btn btn-slate px-4 py-2 text-sm font-bold">٢. أَقْسَامُ التَّشْبِيْهِ (Jenis-Jenis Tasybih)</button>
+                <button onclick="showMateriSub('khusus')" id="subbtn-khusus" class="sub-materi-btn pixar-btn btn-slate px-4 py-2 text-sm font-bold">٣. التَّمْثِيْلُ وَالضِّمْنِيُّ (Tamtsil & Dhimni)</button>
+                <button onclick="showMateriSub('bedah')" id="subbtn-bedah" class="sub-materi-btn pixar-btn btn-slate px-4 py-2 text-sm font-bold">٤. مُخْتَبَرُ التَّحْلِيْلِ (Lab Bedah Kalimat)</button>
+            </div>
+
+            <!-- SUB-MATERI 1: التَّعْرِيْفُ وَالأَرْكَانُ الأَرْبَعَةُ -->
+            <div id="sub-pengertian" class="space-y-6">
+                <!-- Card Pengertian -->
+                <div class="pixar-card p-6 md:p-8">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="flex-1">
+                            <span class="bg-blue-100 text-blue-700 font-bold text-xs px-3 py-1 rounded-full">أَسَاسُ عِلْمِ البَيَانِ • Dasar Ilmu Bayan</span>
+                            <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">مَا هُوَ التَّشْبِيْهُ <span class="text-blue-600">(Apa itu Tasybih?)</span></h2>
+                            <p class="text-slate-800 mt-3 leading-relaxed text-lg">
+                                <b>التَّشْبِيْهُ لُغَةً:</b> التَّمْثِيْلُ وَالمُمَاثَلَةُ. <br>
+                                <b>وَاصْطِلَاحًا فِي عِلْمِ البَلَاغَةِ:</b> هُوَ بَيَانُ أَنَّ شَيْئًا أَوْ أَشْيَاءَ شَارَكَتْ غَيْرَهَا فِي صِفَةٍ أَوْ أَكْثَرَ، بِأَدَاةٍ مَلْفُوْظَةٍ أَوْ مَلْحُوْظَةٍ.
+                            </p>
+                            <p class="font-sans text-sm md:text-base text-slate-600 mt-2 leading-relaxed">
+                                <b>Penjelasan Bahasa Indonesia:</b> Secara bahasa, <i>Tasybih</i> berarti penyerupaan atau perumpamaan. Sedangkan menurut istilah Ilmu Balaghah, Tasybih adalah menjelaskan bahwa suatu hal (atau beberapa hal) memiliki kesamaan sifat dengan hal lainnya, baik menggunakan kata penghubung (adat) yang disebutkan secara jelas maupun tersirat.
+                            </p>
+                            <div class="mt-4 bg-amber-50 border-r-4 border-amber-500 p-4 rounded-l-2xl">
+                                <p class="text-base text-amber-950">
+                                    <b>تَبْسِيْطُ المَعْنَى (Analogi Sederhana):</b> إِذَا قُلْتَ: <i>"زَيْدٌ كَالأَسَدِ فِي الشَّجَاعَةِ"</i>، فَأَنْتَ تَصْنَعُ تَشْبِيْهًا! <br>
+                                    <span class="font-sans text-xs md:text-sm text-amber-900">Jika kamu berkata: <i>"Zaid seperti singa dalam keberaniannya"</i>, maka kamu sedang membuat Tasybih karena menyerupakan keberanian Zaid dengan keberanian singa.</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-72 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-3xl p-5 text-white text-center shadow-lg">
+                            <div class="text-xs font-bold text-sky-200 mb-2">المِثَالُ الرَّئِيْسِيُّ (Contoh Utama)</div>
+                            <div class="font-arab-classic text-3xl font-bold my-2 text-amber-300">
+                                زَيْدٌ كَالأَسَدِ فِي الشَّجَاعَةِ
+                            </div>
+                            <p class="font-sans text-xs text-sky-100">"Zaid bagaikan singa dalam hal keberanian"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 Rukun Tasybih -->
+                <div class="pixar-card p-6 md:p-8">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-1 text-center">أَرْكَانُ التَّشْبِيْهِ الأَرْبَعَةُ <span class="text-indigo-600">(4 Rukun Tasybih)</span></h3>
+                    <p class="text-center text-slate-500 text-sm mb-6">يَقُوْمُ بِنَاءُ التَّشْبِيْهِ الكَامِلِ عَلَى أَرْبَعَةِ أَرْكَانٍ — Bangunan Tasybih yang lengkap terdiri dari 4 rukun utama:</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Rukun 1 -->
+                        <div class="bg-gradient-to-b from-blue-50 to-white border-2 border-blue-200 rounded-3xl p-5 text-center shadow-sm">
+                            <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-600 text-white font-pixar font-bold text-xl flex items-center justify-center mb-3 shadow">١</div>
+                            <div class="font-arab-classic text-2xl font-bold text-blue-700">المُشَبَّهُ</div>
+                            <h4 class="font-sans font-bold text-sm text-slate-800">Musyabbah (Yang Diserupakan)</h4>
+                            <p class="text-xs text-slate-600 mt-1">الأَمْرُ الَّذِي يُرَادُ تَشْبِيْهُهُ.<br><span class="font-sans text-[11px] text-slate-500">Sesuatu yang ingin diserupakan dengan hal lain.</span></p>
+                            <div class="mt-3 bg-blue-100 text-blue-900 rounded-xl py-2 px-3 font-bold text-sm">
+                                المِثَالُ: <span class="font-arab-classic text-xl">زَيْدٌ</span> <span class="font-sans text-xs">(Zaid)</span>
+                            </div>
+                        </div>
+
+                        <!-- Rukun 2 -->
+                        <div class="bg-gradient-to-b from-amber-50 to-white border-2 border-amber-200 rounded-3xl p-5 text-center shadow-sm">
+                            <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500 text-white font-pixar font-bold text-xl flex items-center justify-center mb-3 shadow">٢</div>
+                            <div class="font-arab-classic text-2xl font-bold text-amber-600">المُشَبَّهُ بِهِ</div>
+                            <h4 class="font-sans font-bold text-sm text-slate-800">Musyabbah Bih (Penyerupa)</h4>
+                            <p class="text-xs text-slate-600 mt-1">الأَمْرُ الَّذِي يُشَبَّهُ بِهِ.<br><span class="font-sans text-[11px] text-slate-500">Sesuatu yang dijadikan pembanding (sifatnya lebih kuat).</span></p>
+                            <div class="mt-3 bg-amber-100 text-amber-900 rounded-xl py-2 px-3 font-bold text-sm">
+                                المِثَالُ: <span class="font-arab-classic text-xl">الأَسَدُ</span> <span class="font-sans text-xs">(Singa)</span>
+                            </div>
+                        </div>
+
+                        <!-- Rukun 3 -->
+                        <div class="bg-gradient-to-b from-emerald-50 to-white border-2 border-emerald-200 rounded-3xl p-5 text-center shadow-sm">
+                            <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500 text-white font-pixar font-bold text-xl flex items-center justify-center mb-3 shadow">٣</div>
+                            <div class="font-arab-classic text-2xl font-bold text-emerald-700">أَدَاةُ التَّشْبِيْهِ</div>
+                            <h4 class="font-sans font-bold text-sm text-slate-800">Adat Tasybih (Kata Hubung)</h4>
+                            <p class="text-xs text-slate-600 mt-1">اللَّفْظُ الدَّالُّ عَلَى التَّشْبِيْهِ.<br><span class="font-sans text-[11px] text-slate-500">Kata penyerupa seperti: كَـ (seperti), كَأَنَّ (seakan-akan), مِثْلُ.</span></p>
+                            <div class="mt-3 bg-emerald-100 text-emerald-900 rounded-xl py-2 px-3 font-bold text-sm">
+                                المِثَالُ: <span class="font-arab-classic text-xl">كَـ</span> <span class="font-sans text-xs">(Seperti)</span>
+                            </div>
+                        </div>
+
+                        <!-- Rukun 4 -->
+                        <div class="bg-gradient-to-b from-purple-50 to-white border-2 border-purple-200 rounded-3xl p-5 text-center shadow-sm">
+                            <div class="w-12 h-12 mx-auto rounded-2xl bg-purple-600 text-white font-pixar font-bold text-xl flex items-center justify-center mb-3 shadow">٤</div>
+                            <div class="font-arab-classic text-2xl font-bold text-purple-700">وَجْهُ الشَّبَهِ</div>
+                            <h4 class="font-sans font-bold text-sm text-slate-800">Wajh Syabah (Titik Persamaan)</h4>
+                            <p class="text-xs text-slate-600 mt-1">الصِّفَةُ المُشْتَرَكَةُ بَيْنَهُمَا.<br><span class="font-sans text-[11px] text-slate-500">Sifat khusus yang dimiliki bersama oleh Musyabbah & Musyabbah Bih.</span></p>
+                            <div class="mt-3 bg-purple-100 text-purple-900 rounded-xl py-2 px-3 font-bold text-sm">
+                                المِثَالُ: <span class="font-arab-classic text-xl">الشَّجَاعَةُ</span> <span class="font-sans text-xs">(Keberanian)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center">
+                        <p class="text-sm md:text-base text-rose-950 font-semibold">
+                            ⚠️ <b>تَنْبِيْهٌ مُهِمٌّ (Catatan Penting):</b> يُسَمَّى <b>المُشَبَّهُ</b> وَ<b>المُشَبَّهُ بِهِ</b> بِـ <b>طَرَفَيِ التَّشْبِيْهِ</b>، وَلَا يَجُوْزُ حَذْفُهُمَا مَعًا.<br>
+                            <span class="font-sans text-xs md:text-sm text-rose-800 font-normal"><b>Musyabbah</b> dan <b>Musyabbah Bih</b> disebut <i>Tharafay at-Tasybih</i> (dua rukun pokok) yang wajib ada. Adapun <b>Adat Tasybih</b> dan <b>Wajh Syabah</b> boleh dibuang (dihilangkan) untuk tujuan keindahan bahasa (Balaghah)!</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-MATERI 2: أَقْسَامُ التَّشْبِيْهِ حَسَبَ الأَرْكَانِ -->
+            <div id="sub-jenis" class="hidden space-y-6">
+                <div class="pixar-card p-6 md:p-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-1">أَقْسَامُ التَّشْبِيْهِ بِاعْتِبَارِ ذِكْرِ الأَرْكَانِ أَوْ حَذْفِهَا</h2>
+                    <p class="font-sans text-sm md:text-base text-slate-600 mb-6"><b>Pembagian Jenis Tasybih Berdasarkan Penyebutan Rukunnya:</b> Karena <i>Adat Tasybih</i> dan <i>Wajh Syabah</i> boleh disebutkan atau dihilangkan, maka Tasybih terbagi menjadi 5 jenis utama:</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- 1. Mursal -->
+                        <div class="bg-sky-50 border-2 border-sky-200 rounded-3xl p-5">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="bg-sky-600 text-white text-xs font-bold px-3 py-1 rounded-full">بِاعْتِبَارِ الأَدَاةِ • Dilihat dari Adat</span>
+                                <span class="font-arab-classic text-xl font-bold text-sky-800">تَشْبِيْهٌ مُرْسَلٌ</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800">١. التَّشْبِيْهُ المُرْسَلُ <span class="font-sans text-base text-sky-700">(Tasybih Mursal)</span></h3>
+                            <p class="text-sm text-slate-700 mt-1">هُوَ مَا <b>ذُكِرَتْ</b> فِيْهِ أَدَاةُ التَّشْبِيْهِ فِي الجُمْلَةِ.<br><span class="font-sans text-xs text-slate-600">Yaitu tasybih yang <b>disebutkan</b> adat tasybih (kata penghubungnya) di dalam kalimat.</span></p>
+                            <div class="mt-3 bg-white p-3 rounded-2xl border border-sky-200">
+                                <div class="font-arab-classic text-2xl text-sky-900">العِلْمُ <span class="text-rose-600 font-bold underline">كَـ</span>النُّوْرِ فِي الهِدَايَةِ</div>
+                                <p class="font-sans text-xs text-slate-500 mt-1">"Ilmu itu <b>seperti</b> cahaya dalam memberi petunjuk" (Adat <span class="font-arab-classic">كَـ</span> disebutkan).</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Mu'akkad -->
+                        <div class="bg-indigo-50 border-2 border-indigo-200 rounded-3xl p-5">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full">بِاعْتِبَارِ الأَدَاةِ • Dilihat dari Adat</span>
+                                <span class="font-arab-classic text-xl font-bold text-indigo-800">تَشْبِيْهٌ مُؤَكَّدٌ</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800">٢. التَّشْبِيْهُ المُؤَكَّدُ <span class="font-sans text-base text-indigo-700">(Tasybih Mu'akkad)</span></h3>
+                            <p class="text-sm text-slate-700 mt-1">هُوَ مَا <b>حُذِفَتْ</b> مِنْهُ أَدَاةُ التَّشْبِيْهِ لِتَقْوِيَةِ المَعْنَى.<br><span class="font-sans text-xs text-slate-600">Yaitu tasybih yang <b>dihilangkan</b> adat tasybihnya untuk menguatkan makna seolah keduanya sama persis.</span></p>
+                            <div class="mt-3 bg-white p-3 rounded-2xl border border-indigo-200">
+                                <div class="font-arab-classic text-2xl text-indigo-900">العِلْمُ نُوْرٌ فِي الهِدَايَةِ</div>
+                                <p class="font-sans text-xs text-slate-500 mt-1">"Ilmu adalah cahaya dalam memberi petunjuk" (Adat <span class="font-arab-classic">كَـ</span> dibuang).</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Mufashshal -->
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-5">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">بِاعْتِبَارِ الوَجْهِ • Dilihat dari Wajh Syabah</span>
+                                <span class="font-arab-classic text-xl font-bold text-emerald-800">تَشْبِيْهٌ مُفَصَّلٌ</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800">٣. التَّشْبِيْهُ المُفَصَّلُ <span class="font-sans text-base text-emerald-700">(Tasybih Mufashshal)</span></h3>
+                            <p class="text-sm text-slate-700 mt-1">هُوَ مَا <b>ذُكِرَ</b> فِيْهِ وَجْهُ الشَّبَهِ (الصِّفَةُ المُشْتَرَكَةُ).<br><span class="font-sans text-xs text-slate-600">Yaitu tasybih yang <b>disebutkan</b> wajh syabah (sifat persamaannya) secara rinci.</span></p>
+                            <div class="mt-3 bg-white p-3 rounded-2xl border border-emerald-200">
+                                <div class="font-arab-classic text-2xl text-emerald-900">زَيْدٌ كَالبَحْرِ <span class="text-rose-600 font-bold underline">فِي الجُوْدِ</span></div>
+                                <p class="font-sans text-xs text-slate-500 mt-1">"Zaid bagaikan lautan <b>dalam kedermawanannya</b>" (Wajh syabah disebutkan).</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Mujmal -->
+                        <div class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-5">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">بِاعْتِبَارِ الوَجْهِ • Dilihat dari Wajh Syabah</span>
+                                <span class="font-arab-classic text-xl font-bold text-amber-800">تَشْبِيْهٌ مُجْمَلٌ</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-800">٤. التَّشْبِيْهُ المُجْمَلُ <span class="font-sans text-base text-amber-700">(Tasybih Mujmal)</span></h3>
+                            <p class="text-sm text-slate-700 mt-1">هُوَ مَا <b>حُذِفَ</b> مِنْهُ وَجْهُ الشَّبَهِ فَيَكُوْنُ المَعْنَى عَامًّا.<br><span class="font-sans text-xs text-slate-600">Yaitu tasybih yang <b>dihilangkan</b> wajh syabahnya sehingga maknanya global/umum.</span></p>
+                            <div class="mt-3 bg-white p-3 rounded-2xl border border-amber-200">
+                                <div class="font-arab-classic text-2xl text-amber-900">زَيْدٌ كَالبَحْرِ</div>
+                                <p class="font-sans text-xs text-slate-500 mt-1">"Zaid bagaikan lautan" (Sifat persamaannya tidak disebutkan, diserahkan pada pemahaman pendengar).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. TASYBIH BALIGH (HIGHLIGHT CARD) -->
+                    <div class="mt-6 bg-gradient-to-l from-rose-500 via-pink-500 to-amber-500 p-1 rounded-3xl shadow-lg">
+                        <div class="bg-white rounded-[22px] p-6">
+                            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                                <div>
+                                    <span class="bg-rose-100 text-rose-700 font-bold text-xs px-3 py-1 rounded-full">⭐ أَعْلَى دَرَجَاتِ البَلَاغَةِ • Puncak Keindahan Tasybih</span>
+                                    <h3 class="text-2xl font-bold text-slate-800 mt-1">٥. التَّشْبِيْهُ البَلِيْغُ <span class="font-sans text-lg text-rose-600">(Tasybih Baligh)</span></h3>
+                                    <p class="text-slate-800 mt-2 leading-relaxed">
+                                        هُوَ مَا <b>حُذِفَتْ مِنْهُ أَدَاةُ التَّشْبِيْهِ وَوَجْهُ الشَّبَهِ مَعًا</b>! فَلَا يَبْقَى إِلَّا <b>المُشَبَّهُ</b> وَ<b>المُشَبَّهُ بِهِ</b>.
+                                    </p>
+                                    <p class="font-sans text-sm text-slate-600 mt-1 leading-relaxed">
+                                        <b>Penjelasan:</b> Tasybih yang <b>membuang Adat Tasybih dan Wajh Syabah sekaligus</b>, sehingga hanya menyisakan <i>Musyabbah</i> dan <i>Musyabbah Bih</i>. Ini adalah tingkatan tasybih paling tinggi nilainya karena menganggap Musyabbah menyatu langsung dengan Musyabbah Bih.
+                                    </p>
+                                </div>
+                                <div class="w-full md:w-80 bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-center flex-shrink-0">
+                                    <div class="font-arab-classic text-3xl font-bold text-rose-700">العِلْمُ نُوْرٌ</div>
+                                    <div class="font-sans text-xs text-slate-600 mb-2">(Ilmu adalah cahaya)</div>
+                                    <div class="font-arab-classic text-3xl font-bold text-rose-700">الأُمُّ مَدْرَسَةٌ</div>
+                                    <div class="font-sans text-xs text-slate-600">(Ibu adalah madrasah/sekolah)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-MATERI 3: التَّمْثِيْلُ وَالضِّمْنِيُّ -->
+            <div id="sub-khusus" class="hidden space-y-6">
+                <div class="pixar-card p-6 md:p-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-1">التَّشْبِيْهُ التَّمْثِيْلِيُّ وَالتَّشْبِيْهُ الضِّمْنِيُّ <span class="font-sans text-lg text-purple-600">(Tasybih Tamtsil & Dhimni)</span></h2>
+                    <p class="font-sans text-sm text-slate-600 mb-6">Selain 5 jenis di atas, dalam Ilmu Bayan juga dikenal dua bentuk tasybih istimewa berikut ini:</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Tasybih Tamtsil -->
+                        <div class="bg-gradient-to-br from-purple-50 to-indigo-50 border-2 border-purple-200 rounded-3xl p-6">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-2xl mb-3 shadow">
+                                <i class="fas fa-film"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-purple-950">تَشْبِيْهُ التَّمْثِيْلِ <span class="font-sans text-base text-purple-600">(Tasybih Tamtsil)</span></h3>
+                            <p class="text-slate-800 text-sm mt-2 leading-relaxed">
+                                هُوَ مَا كَانَ <b>وَجْهُ الشَّبَهِ فِيْهِ صُوْرَةً مُنْتَزَعَةً مِنْ مُتَعَدِّدٍ</b>.
+                            </p>
+                            <p class="font-sans text-xs text-slate-600 mt-1 leading-relaxed">
+                                <b>Penjelasan:</b> Tasybih yang <i>wajh syabah</i>-nya berupa gambaran keadaan majemuk (rangkaian adegan utuh dari beberapa unsur), bukan sekadar satu sifat tunggal.
+                            </p>
+                            <div class="mt-4 bg-white p-4 rounded-2xl border border-purple-200">
+                                <div class="text-xs font-bold text-purple-600 mb-1">مِثَالٌ مِنْ القُرْآنِ الكَرِيْمِ (QS. Al-Baqarah: 261):</div>
+                                <div class="font-arab-classic text-xl text-slate-800 leading-loose">
+                                    ﴿مَثَلُ الَّذِيْنَ يُنْفِقُوْنَ أَمْوَالَهُمْ فِي سَبِيْلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنْبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ سُنْبُلَةٍ مِائَةُ حَبَّةٍ﴾
+                                </div>
+                                <p class="font-sans text-xs text-slate-600 mt-2">
+                                    Menyerupakan keadaan orang yang berinfak di jalan Allah dan pelipatgandaan pahalanya dengan keadaan sebutir benih yang menumbuhkan tujuh tangkai, dan tiap tangkai berisi seratus biji.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Tasybih Dhimni -->
+                        <div class="bg-gradient-to-br from-teal-50 to-emerald-50 border-2 border-teal-200 rounded-3xl p-6">
+                            <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-2xl mb-3 shadow">
+                                <i class="fas fa-mask"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-teal-950">التَّشْبِيْهُ الضِّمْنِيُّ <span class="font-sans text-base text-teal-600">(Tasybih Dhimni / Tersirat)</span></h3>
+                            <p class="text-slate-800 text-sm mt-2 leading-relaxed">
+                                هُوَ تَشْبِيْهٌ <b>لَا يُوْضَعُ فِيْهِ المُشَبَّهُ وَالمُشَبَّهُ بِهِ فِي صُوْرَةِ التَّشْبِيْهِ المَعْرُوْفَةِ</b>، بَلْ يُلْمَحَانِ فِي التَّرْكِيْبِ.
+                            </p>
+                            <p class="font-sans text-xs text-slate-600 mt-1 leading-relaxed">
+                                <b>Penjelasan:</b> Tasybih tersembunyi di mana Musyabbah dan Musyabbah Bih tidak dirangkai dalam pola kalimat tasybih biasa, melainkan dipahami secara tersirat dari makna keseluruhan kalimat.
+                            </p>
+                            <div class="mt-4 bg-white p-4 rounded-2xl border border-teal-200">
+                                <div class="text-xs font-bold text-teal-600 mb-1">مِثَالٌ مِنْ شِعْرِ أَبِي فِرَاسٍ الحَمْدَانِيِّ (Syair Abu Firas):</div>
+                                <div class="font-arab-classic text-xl text-slate-800 leading-loose">
+                                    سَيَذْكُرُنِي قَوْمِي إِذَا جَدَّ جِدُّهُمْ ۞ وَفِي اللَّيْلَةِ الظَّلْمَاءِ يُفْتَقَدُ البَدْرُ
+                                </div>
+                                <p class="font-sans text-xs text-slate-600 mt-2">
+                                    <i>"Kaumku akan mengingatku ketika keadaan genting menimpa mereka, dan di malam yang gelap gulita bulan purnama sangat dirindukan."</i> (Penyair menyamakan dirinya secara tersirat dengan bulan purnama yang dicari saat kegelapan).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-MATERI 4: مُخْتَبَرُ تَحْلِيْلِ الجُمَلِ -->
+            <div id="sub-bedah" class="hidden space-y-6">
+                <div class="pixar-card p-6 md:p-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">مُحَاكَاةٌ تَفَاعُلِيَّةٌ • Simulasi Interaktif</span>
+                            <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-1">مُخْتَبَرُ تَحْلِيْلِ الجُمَلِ <span class="font-sans text-lg text-blue-600">(Lab Bedah Kalimat)</span></h2>
+                            <p class="font-sans text-slate-500 text-sm">Pilih contoh kalimat dari daftar untuk membedah 4 rukun dan jenis tasybihnya secara otomatis!</p>
+                        </div>
+                        <select id="lab-select" onchange="renderLab()" class="bg-blue-50 border-2 border-blue-300 text-blue-950 font-bold rounded-2xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="0">١. زَيْدٌ كَالأَسَدِ فِي الشَّجَاعَةِ (Zaid seperti singa...)</option>
+                            <option value="1">٢. العِلْمُ نُوْرٌ (Ilmu adalah cahaya)</option>
+                            <option value="2">٣. أَنْتَ كَالشَّمْسِ فِي الضِّيَاءِ (Engkau bagai matahari...)</option>
+                            <option value="3">٤. الجَهْلُ مَوْتٌ (Kebodohan adalah kematian)</option>
+                            <option value="4">٥. كَأَنَّ مُحَمَّدًا بَدْرٌ (Seakan Muhammad purnama)</option>
+                        </select>
+                    </div>
+
+                    <!-- Lab Display Box -->
+                    <div id="lab-display" class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl p-6 md:p-8 text-white shadow-inner">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 4: الأَلْعَابُ التَّعْلِيْمِيَّةُ (3 GIM SERU) ==================== -->
+        <section id="sec-gim" class="hidden space-y-6">
+            <!-- Game Selector Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button onclick="selectGame(1)" id="game-card-1" class="pixar-card p-5 text-right border-4 border-amber-400 bg-gradient-to-br from-amber-50 to-white hover:scale-[1.02] transition">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-xl shadow"><i class="fas fa-crosshairs"></i></span>
+                        <span class="bg-amber-200 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">اللُّعْبَةُ ١ • Gim 1</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800">صَيَّادُ أَرْكَانِ التَّشْبِيْهِ <span class="font-sans text-xs text-amber-700 block">(Pemburu Rukun Tasybih)</span></h3>
+                    <p class="font-sans text-xs text-slate-600 mt-1">Klik kata dalam kalimat yang sesuai dengan rukun tasybih yang diminta!</p>
+                </button>
+
+                <button onclick="selectGame(2)" id="game-card-2" class="pixar-card p-5 text-right border-4 border-transparent hover:scale-[1.02] transition">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl shadow"><i class="fas fa-layer-group"></i></span>
+                        <span class="bg-blue-100 text-blue-900 text-xs font-bold px-3 py-1 rounded-full">اللُّعْبَةُ ٢ • Gim 2</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800">تَحَدِّي أَنْوَاعِ التَّشْبِيْهِ <span class="font-sans text-xs text-blue-700 block">(Tebak Jenis Tasybih)</span></h3>
+                    <p class="font-sans text-xs text-slate-600 mt-1">Amati kelengkapan rukun kalimatnya, lalu pilih jenis tasybih yang tepat!</p>
+                </button>
+
+                <button onclick="selectGame(3)" id="game-card-3" class="pixar-card p-5 text-right border-4 border-transparent hover:scale-[1.02] transition">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-11 h-11 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-xl shadow"><i class="fas fa-magic"></i></span>
+                        <span class="bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full">اللُّعْبَةُ ٣ • Gim 3</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800">مُرَكِّبُ الجُمَلِ البَلَاغِيَّةِ <span class="font-sans text-xs text-emerald-700 block">(Rakit Kalimat Tasybih)</span></h3>
+                    <p class="font-sans text-xs text-slate-600 mt-1">Susun potongan kata acak menjadi kalimat tasybih yang indah dan benar!</p>
+                </button>
+            </div>
+
+            <!-- Active Game Arena -->
+            <div class="pixar-card p-6 md:p-8 min-h-[380px] flex flex-col justify-between">
+                
+                <!-- GIM 1: صَيَّادُ أَرْكَانِ التَّشْبِيْهِ -->
+                <div id="game-area-1" class="space-y-6">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-4">
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-amber-700">🕵️ اللُّعْبَةُ ١: صَيَّادُ أَرْكَانِ التَّشْبِيْهِ (Pemburu Rukun)</h3>
+                            <p class="font-sans text-xs md:text-sm text-slate-500">Klik potongan kata Arab di bawah ini yang merupakan rukun yang dicari!</p>
+                        </div>
+                        <span id="g1-progress" class="bg-amber-100 text-amber-900 font-bold px-4 py-1.5 rounded-full text-sm">السُّؤَالُ ١ / ٥</span>
+                    </div>
+
+                    <div class="text-center py-4">
+                        <div class="inline-block bg-indigo-100 text-indigo-900 font-bold px-5 py-2.5 rounded-2xl text-base md:text-lg mb-6 shadow-sm">
+                            اِبْحَثْ وَاخْتَرْ (Carilah): <span id="g1-target" class="text-rose-600 underline font-extrabold">المُشَبَّهُ بِهِ</span>
+                        </div>
+
+                        <div id="g1-words" class="flex flex-wrap justify-center gap-3 md:gap-4 my-4">
+                            <!-- Word buttons injected by JS -->
+                        </div>
+                        <p id="g1-meaning" class="font-sans text-sm text-slate-600 mt-3"></p>
+                    </div>
+
+                    <div id="g1-feedback" class="hidden p-4 rounded-2xl text-center font-bold"></div>
+                </div>
+
+                <!-- GIM 2: تَحَدِّي أَنْوَاعِ التَّشْبِيْهِ -->
+                <div id="game-area-2" class="hidden space-y-6">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-4">
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-blue-700">🎯 اللُّعْبَةُ ٢: تَحَدِّي أَنْوَاعِ التَّشْبِيْهِ (Tebak Jenis Tasybih)</h3>
+                            <p class="font-sans text-xs md:text-sm text-slate-500">Perhatikan ada tidaknya Adat Tasybih dan Wajh Syabah pada kalimat berikut!</p>
+                        </div>
+                        <span id="g2-progress" class="bg-blue-100 text-blue-900 font-bold px-4 py-1.5 rounded-full text-sm">السُّؤَالُ ١ / ٥</span>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl p-6 text-center shadow-md">
+                        <div id="g2-sentence" class="font-arab-classic text-3xl md:text-4xl font-bold text-amber-300 mb-2"></div>
+                        <div id="g2-trans" class="font-sans text-sm md:text-base text-sky-100"></div>
+                    </div>
+
+                    <div id="g2-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Option buttons injected by JS -->
+                    </div>
+
+                    <div id="g2-feedback" class="hidden p-4 rounded-2xl text-center font-bold"></div>
+                </div>
+
+                <!-- GIM 3: مُرَكِّبُ الجُمَلِ البَلَاغِيَّةِ -->
+                <div id="game-area-3" class="hidden space-y-6">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-4">
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-emerald-700">🧩 اللُّعْبَةُ ٣: مُرَكِّبُ الجُمَلِ البَلَاغِيَّةِ (Rakit Kalimat)</h3>
+                            <p class="font-sans text-xs md:text-sm text-slate-500">Klik kata-kata acak secara berurutan dari kanan ke kiri untuk membentuk kalimat Tasybih!</p>
+                        </div>
+                        <span id="g3-progress" class="bg-emerald-100 text-emerald-900 font-bold px-4 py-1.5 rounded-full text-sm">السُّؤَالُ ١ / ٤</span>
+                    </div>
+
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center">
+                        <div class="text-xs font-bold text-emerald-700">المَطْلُوْبُ تَرْكِيْبُهُ (Instruksi):</div>
+                        <div id="g3-clue" class="text-base md:text-lg font-bold text-slate-800 mt-1"></div>
+                    </div>
+
+                    <!-- Drop/Answer Slot -->
+                    <div class="min-h-[76px] bg-slate-100 border-2 border-dashed border-slate-300 rounded-2xl p-3 flex flex-wrap justify-center items-center gap-3" id="g3-answer-box">
+                        <span class="font-sans text-slate-400 text-sm">Klik kata-kata di bawah untuk menyusun kalimat...</span>
+                    </div>
+
+                    <!-- Word Bank -->
+                    <div id="g3-bank" class="flex flex-wrap justify-center gap-3">
+                        <!-- Shuffled chips injected by JS -->
+                    </div>
+
+                    <div class="flex justify-center gap-3 pt-2">
+                        <button onclick="resetGame3Current()" class="pixar-btn btn-slate px-5 py-2.5 text-sm font-bold">
+                            <i class="fas fa-undo ml-1"></i> إِعَادَةٌ (Reset)
+                        </button>
+                        <button onclick="checkGame3()" class="pixar-btn btn-emerald px-6 py-2.5 text-sm font-bold">
+                            <i class="fas fa-check-circle ml-1"></i> تَحَقَّقْ (Cek Jawaban)
+                        </button>
+                    </div>
+
+                    <div id="g3-feedback" class="hidden p-4 rounded-2xl text-center font-bold"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 5: الاِخْتِبَارُ التَّقْوِيْمِيُّ (5 SOAL PG, 4 OPSI) ==================== -->
+        <section id="sec-kuis" class="hidden space-y-6">
+            <div class="pixar-card p-6 md:p-8">
+                <div class="flex flex-wrap justify-between items-center gap-4 border-b border-slate-200 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-2xl shadow-md">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-bold text-slate-800">الاِخْتِبَارُ التَّقْوِيْمِيُّ <span class="font-sans text-lg text-rose-600">(Kuis Evaluasi)</span></h2>
+                            <p class="font-sans text-slate-500 text-sm">Jawablah 5 soal pilihan ganda berikut untuk mengukur pemahamanmu!</p>
+                        </div>
+                    </div>
+                    <div id="quiz-badge" class="bg-rose-100 text-rose-800 font-bold px-4 py-2 rounded-2xl text-sm">
+                        السُّؤَالُ ١ مِنْ ٥
+                    </div>
+                </div>
+
+                <!-- Quiz Question Container -->
+                <div id="quiz-container" class="space-y-6">
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-5 md:p-6">
+                        <p id="quiz-question" class="text-lg md:text-xl font-bold text-slate-800 leading-relaxed"></p>
+                    </div>
+
+                    <div id="quiz-options" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <!-- 4 Options rendered here -->
+                    </div>
+
+                    <div id="quiz-explanation" class="hidden bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 text-sm md:text-base text-blue-950">
+                        <!-- Explanation after selecting -->
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden pixar-btn btn-blue px-6 py-3 font-bold">
+                            السُّؤَالُ التَّالِي (Berikutnya) <i class="fas fa-arrow-left mr-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Screen -->
+                <div id="quiz-result" class="hidden text-center py-8 space-y-5">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-b from-amber-300 to-amber-500 text-white flex items-center justify-center text-5xl shadow-xl border-4 border-white animate-bounce">
+                        🏆
+                    </div>
+                    <h3 class="text-3xl font-bold text-slate-800">بَارَكَ اللَّهُ فِيْكَ! <span class="font-sans text-xl block text-emerald-700 mt-1">Selamat, Kamu Telah Menyelesaikan Kuis!</span></h3>
+                    <p class="font-sans text-slate-600 text-sm">Berikut adalah hasil evaluasi pembelajaran Tasybih kamu:</p>
+                    
+                    <div class="inline-block bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-3xl px-8 py-5 shadow-lg">
+                        <div class="text-xs text-sky-200 font-bold">الدَّرَجَةُ النِّهَائِيَّةُ (Skor Akhir)</div>
+                        <div id="quiz-final-score" class="font-pixar text-5xl font-bold text-amber-300 my-1">100</div>
+                        <div id="quiz-final-detail" class="font-sans text-sm text-sky-100">Kamu menjawab benar 5 dari 5 soal</div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button onclick="restartQuiz()" class="pixar-btn btn-coral px-7 py-3 font-bold text-base">
+                            <i class="fas fa-redo ml-2"></i> إِعَادَةُ الاِخْتِبَارِ (Ulangi Kuis)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 6: المُطَوِّرُ (PENGEMBANG) ==================== -->
+        <section id="sec-pengembang" class="hidden space-y-6">
+            <div class="pixar-card p-6 md:p-10 max-w-3xl mx-auto text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-28 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600"></div>
+                
+                <!-- 3D Avatar Illustration -->
+                <div class="relative z-10 w-28 h-28 mx-auto mt-6 rounded-full bg-gradient-to-b from-amber-200 to-amber-400 p-1.5 shadow-xl border-4 border-white">
+                    <div class="w-full h-full rounded-full bg-slate-800 flex items-center justify-center overflow-hidden">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <!-- 3D Pixar Styled Santri/Teacher Avatar -->
+                            <circle cx="50" cy="50" r="48" fill="#3b82f6"/>
+                            <!-- Shoulders / Baju Koko -->
+                            <path d="M20 95 Q50 75 80 95 Z" fill="#ffffff"/>
+                            <!-- Face -->
+                            <circle cx="50" cy="48" r="22" fill="#fed7aa"/>
+                            <!-- Peci / Songkok Hitam -->
+                            <path d="M29 36 Q50 26 71 36 L69 24 Q50 18 31 24 Z" fill="#1e293b"/>
+                            <!-- Eyes -->
+                            <circle cx="42" cy="48" r="3" fill="#1e293b"/>
+                            <circle cx="41" cy="47" r="1" fill="#ffffff"/>
+                            <circle cx="58" cy="48" r="3" fill="#1e293b"/>
+                            <circle cx="57" cy="47" r="1" fill="#ffffff"/>
+                            <!-- Glasses -->
+                            <circle cx="42" cy="48" r="6.5" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <circle cx="58" cy="48" r="6.5" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+                            <line x1="48.5" y1="48" x2="51.5" y2="48" stroke="#1e293b" stroke-width="1.8"/>
+                            <!-- Smile -->
+                            <path d="M44 58 Q50 63 56 58" fill="none" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="mt-4 space-y-2">
+                    <span class="inline-block bg-purple-100 text-purple-800 font-bold text-xs px-4 py-1 rounded-full">
+                        مُطَوِّرُ الوَسِيْلَةِ التَّعْلِيْمِيَّةِ • Pengembang Media Pembelajaran
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800">
+                        مُحَمَّد إِلْهَام لَازُوَرْدِي حَنِيْف
+                    </h2>
+                    <div class="font-sans text-base font-bold text-indigo-700">
+                        Muhammad Ilham Lazuardi Hanif
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 font-bold px-5 py-2 rounded-2xl text-sm md:text-base border border-amber-300 mt-1">
+                        <i class="fas fa-mosque text-amber-600"></i>
+                        <span>مَعْهَدُ دَارِ القَلَمِ ٣ — Daar el-Qolam 3 Kampus Dza Izza</span>
+                    </div>
+                </div>
+
+                <p class="text-slate-700 mt-5 max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+                    صُمِّمَتْ هَذِهِ الوَسِيْلَةُ التَّعْلِيْمِيَّةُ لِتَيْسِيْرِ فَهْمِ <b>عِلْمِ البَلَاغَةِ</b> لِلطُّلَّابِ، وَلَا سِيَّمَا بَابُ <b>التَّشْبِيْهِ</b> فِي عِلْمِ البَيَانِ.<br>
+                    <span class="font-sans text-xs md:text-sm text-slate-600 block mt-2">Media Pembelajaran Interaktif (MPI) ini dikembangkan untuk memudahkan para santri memahami konsep klasik <b>Ilmu Balaghah (Bab Tasybih)</b> secara visual, menyenangkan, dan interaktif di berbagai perangkat.</span>
+                </p>
+
+                <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap justify-center gap-3 text-xs font-bold text-slate-600">
+                    <span class="bg-slate-100 px-3 py-1.5 rounded-xl">📚 Ilmu Bayan • Balaghah</span>
+                    <span class="bg-slate-100 px-3 py-1.5 rounded-xl">🎨 Desain 3D Pixar/Disney</span>
+                    <span class="bg-slate-100 px-3 py-1.5 rounded-xl">📱 Responsif Semua Perangkat</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-4 px-4 text-xs md:text-sm text-slate-500 font-medium">
+        © ٢٠٢٦ الوَسِيْلَةُ التَّعْلِيْمِيَّةُ لِعِلْمِ البَلَاغَةِ (التَّشْبِيْهُ) • Pengembang: <b>Muhammad Ilham Lazuardi Hanif</b> — Daar el-Qolam 3 Kampus Dza Izza
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ==================== SOUND EFFECTS (Tone.js) ====================
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!synth) return;
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "32n", now);
+                } else if (type === 'success') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "16n", now);
+                } else if (type === 'error') {
+                    synth.triggerAttackRelease(["E3", "Eb3"], "16n", now);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n", now);
+                }
+            } catch (e) {
+                // Ignore audio errors on restricted browsers
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+            if (soundEnabled) playSound('click');
+        }
+
+        // ==================== GLOBAL SCORE ====================
+        let globalScore = 0;
+        function addScore(points) {
+            globalScore += points;
+            document.getElementById('global-score').innerText = `${globalScore} ⭐`;
+        }
+
+        // ==================== NAVIGATION TABS ====================
+        function switchTab(tabName) {
+            playSound('click');
+            const sections = ['panduan', 'tujuan', 'materi', 'gim', 'kuis', 'pengembang'];
+            sections.forEach(sec => {
+                document.getElementById(`sec-${sec}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${sec}`);
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(`sec-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            if (tabName === 'gim') {
+                initAllGames();
+            }
+            if (tabName === 'kuis' && !quizInitialized) {
+                renderQuizQuestion();
+            }
+        }
+
+        // ==================== SUB-MATERI TABS ====================
+        function showMateriSub(subName) {
+            playSound('click');
+            const subs = ['pengertian', 'jenis', 'khusus', 'bedah'];
+            subs.forEach(s => {
+                document.getElementById(`sub-${s}`).classList.add('hidden');
+                const btn = document.getElementById(`subbtn-${s}`);
+                btn.classList.remove('btn-blue');
+                btn.classList.add('btn-slate');
+            });
+
+            document.getElementById(`sub-${subName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`subbtn-${subName}`);
+            activeBtn.classList.remove('btn-slate');
+            activeBtn.classList.add('btn-blue');
+
+            if (subName === 'bedah') {
+                renderLab();
+            }
+        }
+
+        // ==================== LAB BEDAH KALIMAT ====================
+        const labExamples = [
+            {
+                arab: "زَيْدٌ كَالأَسَدِ فِي الشَّجَاعَةِ",
+                makna: "Artinya: \"Zaid bagaikan singa dalam hal keberanian\" (Tasybih lengkap 4 rukun).",
+                musyabbah: "زَيْدٌ (Zaid)",
+                musyabbahBih: "الأَسَدُ (Singa)",
+                adat: "كَـ (Ada / Disebutkan)",
+                wajh: "فِي الشَّجَاعَةِ (Ada / Keberanian)",
+                jenis: "تَشْبِيْهٌ مُرْسَلٌ مُفَصَّلٌ (Tasybih Mursal Mufashshal)",
+                alasan: "سُمِّيَ مُرْسَلًا لِذِكْرِ الأَدَاةِ وَمُفَصَّلًا لِذِكْرِ وَجْهِ الشَّبَهِ — Disebut Mursal karena adat tasybih (كَـ) disebutkan, dan Mufashshal karena wajh syabah (فِي الشَّجَاعَةِ) disebutkan."
+            },
+            {
+                arab: "العِلْمُ نُوْرٌ",
+                makna: "Artinya: \"Ilmu adalah cahaya\" (Tingkatan tasybih paling tinggi & indah).",
+                musyabbah: "العِلْمُ (Ilmu)",
+                musyabbahBih: "نُوْرٌ (Cahaya)",
+                adat: "❌ مَحْذُوْفَةٌ (Dihilangkan)",
+                wajh: "❌ مَحْذُوْفٌ (Dihilangkan)",
+                jenis: "تَشْبِيْهٌ بَلِيْغٌ (Tasybih Baligh)",
+                alasan: "حُذِفَتْ مِنْهُ الأَدَاةُ وَوَجْهُ الشَّبَهِ مَعًا — Adat tasybih dan wajh syabah dibuang sekaligus sehingga hanya tersisa Musyabbah dan Musyabbah Bih."
+            },
+            {
+                arab: "أَنْتَ كَالشَّمْسِ فِي الضِّيَاءِ",
+                makna: "Artinya: \"Engkau bagaikan matahari dalam cahayanya\".",
+                musyabbah: "أَنْتَ (Engkau)",
+                musyabbahBih: "الشَّمْسُ (Matahari)",
+                adat: "كَـ (Ada / Disebutkan)",
+                wajh: "فِي الضِّيَاءِ (Ada / Cahayanya)",
+                jenis: "تَشْبِيْهٌ مُرْسَلٌ مُفَصَّلٌ (Tasybih Mursal Mufashshal)",
+                alasan: "ذُكِرَتْ فِيْهِ الأَرْكَانُ الأَرْبَعَةُ كَامِلَةً — Keempat rukun tasybih disebutkan secara lengkap di dalam kalimat."
+            },
+            {
+                arab: "الجَهْلُ مَوْتٌ",
+                makna: "Artinya: \"Kebodohan adalah kematian\".",
+                musyabbah: "الجَهْلُ (Kebodohan)",
+                musyabbahBih: "مَوْتٌ (Kematian)",
+                adat: "❌ مَحْذُوْفَةٌ (Dihilangkan)",
+                wajh: "❌ مَحْذُوْفٌ (Dihilangkan)",
+                jenis: "تَشْبِيْهٌ بَلِيْغٌ (Tasybih Baligh)",
+                alasan: "لَا تُوْجَدُ أَدَاةٌ وَلَا وَجْهُ شَبَهٍ — Tidak ada kata penghubung maupun sifat persamaan; kebodohan disamakan langsung dengan kematian."
+            },
+            {
+                arab: "كَأَنَّ مُحَمَّدًا بَدْرٌ",
+                makna: "Artinya: \"Seakan-akan Muhammad adalah bulan purnama\".",
+                musyabbah: "مُحَمَّدًا (Muhammad)",
+                musyabbahBih: "بَدْرٌ (Bulan Purnama)",
+                adat: "كَأَنَّ (Ada / Seakan-akan)",
+                wajh: "❌ مَحْذُوْفٌ (Dihilangkan)",
+                jenis: "تَشْبِيْهٌ مُرْسَلٌ مُجْمَلٌ (Tasybih Mursal Mujmal)",
+                alasan: "مُرْسَلٌ لِوُجُوْدِ الأَدَاةِ وَمُجْمَلٌ لِحَذْفِ وَجْهِ الشَّبَهِ — Disebut Mursal karena adat (كَأَنَّ) ada, dan Mujmal karena sifat persamaannya (wajh syabah) dibuang."
+            }
+        ];
+
+        function renderLab() {
+            const idx = document.getElementById('lab-select').value;
+            const item = labExamples[idx];
+            const container = document.getElementById('lab-display');
+            container.innerHTML = `
+                <div class="text-center border-b border-slate-700 pb-5 mb-5">
+                    <div class="font-arab-classic text-3xl md:text-5xl font-bold text-amber-300 mb-2">${item.arab}</div>
+                    <p class="text-sky-200 text-sm md:text-base">${item.makna}</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                    <div class="bg-slate-800/90 border border-blue-500/40 rounded-2xl p-3.5">
+                        <div class="text-xs text-blue-300 font-bold">١. المُشَبَّهُ</div>
+                        <div class="font-arab-classic text-2xl text-white mt-1">${item.musyabbah}</div>
+                    </div>
+                    <div class="bg-slate-800/90 border border-amber-500/40 rounded-2xl p-3.5">
+                        <div class="text-xs text-amber-300 font-bold">٢. المُشَبَّهُ بِهِ</div>
+                        <div class="font-arab-classic text-2xl text-white mt-1">${item.musyabbahBih}</div>
+                    </div>
+                    <div class="bg-slate-800/90 border border-emerald-500/40 rounded-2xl p-3.5">
+                        <div class="text-xs text-emerald-300 font-bold">٣. أَدَاةُ التَّشْبِيْهِ</div>
+                        <div class="font-arab-classic text-2xl text-white mt-1">${item.adat}</div>
+                    </div>
+                    <div class="bg-slate-800/90 border border-purple-500/40 rounded-2xl p-3.5">
+                        <div class="text-xs text-purple-300 font-bold">٤. وَجْهُ الشَّبَهِ</div>
+                        <div class="font-arab-classic text-2xl text-white mt-1">${item.wajh}</div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-l from-emerald-600/30 to-teal-600/30 border border-emerald-400/50 rounded-2xl p-4">
+                    <div class="text-emerald-300 font-bold text-base md:text-lg">✨ نَوْعُ التَّشْبِيْهِ: ${item.jenis}</div>
+                    <p class="text-slate-200 text-sm mt-1">${item.alasan}</p>
+                </div>
+            `;
+        }
+
+        // ==================== GAMES LOGIC ====================
+        let gamesInitialized = false;
+
+        function initAllGames() {
+            if (gamesInitialized) return;
+            gamesInitialized = true;
+            loadGame1();
+            loadGame2();
+            loadGame3();
+        }
+
+        function selectGame(num) {
+            playSound('click');
+            [1, 2, 3].forEach(n => {
+                document.getElementById(`game-area-${n}`).classList.add('hidden');
+                const card = document.getElementById(`game-card-${n}`);
+                card.classList.remove('border-amber-400', 'bg-gradient-to-br', 'from-amber-50', 'to-white');
+                card.classList.add('border-transparent');
+            });
+            document.getElementById(`game-area-${num}`).classList.remove('hidden');
+            const activeCard = document.getElementById(`game-card-${num}`);
+            activeCard.classList.remove('border-transparent');
+            activeCard.classList.add('border-amber-400', 'bg-gradient-to-br', 'from-amber-50', 'to-white');
+        }
+
+        // --- GIM 1: صَيَّادُ أَرْكَانِ التَّشْبِيْهِ ---
+        const game1Data = [
+            {
+                words: ["عَلِيٌّ", "كَالبَحْرِ", "فِي", "الكَرَمِ"],
+                targetLabel: "المُشَبَّهُ (Musyabbah / Yang Diserupakan)",
+                correctIndex: 0,
+                meaning: "Artinya: \"Ali bagaikan lautan dalam kedermawanan\""
+            },
+            {
+                words: ["الفَتَاةُ", "كَالقَمَرِ", "فِي", "الجَمَالِ"],
+                targetLabel: "المُشَبَّهُ بِهِ (Musyabbah Bih / Penyerupa)",
+                correctIndex: 1,
+                meaning: "Artinya: \"Pemudi itu bagaikan bulan dalam kecantikan\""
+            },
+            {
+                words: ["الحِصَانُ", "مِثْلُ", "البَرْقِ", "فِي السُّرْعَةِ"],
+                targetLabel: "أَدَاةُ التَّشْبِيْهِ (Adat Tasybih / Kata Hubung)",
+                correctIndex: 1,
+                meaning: "Artinya: \"Kuda itu seperti kilat dalam kecepatannya\""
+            },
+            {
+                words: ["المُعَلِّمُ", "كَالسِّرَاجِ", "فِي", "الهِدَايَةِ"],
+                targetLabel: "وَجْهُ الشَّبَهِ (Wajh Syabah / Sifat Persamaan)",
+                correctIndex: 3,
+                meaning: "Artinya: \"Guru itu bagaikan pelita dalam memberi petunjuk\""
+            },
+            {
+                words: ["الأُمُّ", "مَدْرَسَةٌ"],
+                targetLabel: "المُشَبَّهُ بِهِ (Musyabbah Bih pada Tasybih Baligh)",
+                correctIndex: 1,
+                meaning: "Artinya: \"Ibu adalah madrasah (sekolah pertama)\""
+            }
+        ];
+        let g1Idx = 0;
+
+        function loadGame1() {
+            const q = game1Data[g1Idx];
+            document.getElementById('g1-progress').innerText = `السُّؤَالُ ${g1Idx + 1} / ${game1Data.length}`;
+            document.getElementById('g1-target').innerText = q.targetLabel;
+            document.getElementById('g1-meaning').innerText = q.meaning;
+            document.getElementById('g1-feedback').classList.add('hidden');
+
+            const wordsContainer = document.getElementById('g1-words');
+            wordsContainer.innerHTML = '';
+            q.words.forEach((word, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "word-chip font-arab-classic text-2xl md:text-4xl font-bold bg-white border-2 border-slate-300 hover:border-amber-500 text-slate-800 px-6 py-4 rounded-2xl cursor-pointer";
+                btn.innerText = word;
+                btn.onclick = () => checkGame1(idx);
+                wordsContainer.appendChild(btn);
+            });
+        }
+
+        function checkGame1(selectedIdx) {
+            const q = game1Data[g1Idx];
+            const fb = document.getElementById('g1-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            if (selectedIdx === q.correctIndex) {
+                playSound('success');
+                addScore(10);
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                fb.innerHTML = `🎉 مُمْتَازٌ! Hebat! Kata <span class="font-arab-classic text-2xl">(${q.words[selectedIdx]})</span> adalah ${q.targetLabel}! (+10 Poin)`;
+                setTimeout(() => {
+                    g1Idx = (g1Idx + 1) % game1Data.length;
+                    loadGame1();
+                }, 1600);
+            } else {
+                playSound('error');
+                fb.classList.add('bg-rose-100', 'text-rose-900');
+                fb.innerHTML = `😅 Kurang tepat! Perhatikan kembali posisi kata dalam kalimat tersebut.`;
+            }
+        }
+
+        // --- GIM 2: تَحَدِّي أَنْوَاعِ التَّشْبِيْهِ ---
+        const game2Data = [
+            {
+                sentence: "العِلْمُ نُوْرٌ",
+                trans: "Artinya: \"Ilmu adalah cahaya\" (Adat & Wajh Syabah dibuang)",
+                options: ["تَشْبِيْهٌ مُرْسَلٌ (Mursal)", "تَشْبِيْهٌ بَلِيْغٌ (Baligh)", "تَشْبِيْهٌ مُفَصَّلٌ (Mufashshal)", "تَشْبِيْهٌ تَمْثِيْلِيٌّ (Tamtsil)"],
+                correct: 1
+            },
+            {
+                sentence: "زَيْدٌ كَالأَسَدِ فِي الشَّجَاعَةِ",
+                trans: "Artinya: \"Zaid seperti singa dalam keberanian\" (Adat & Wajh Syabah ada)",
+                options: ["تَشْبِيْهٌ بَلِيْغٌ (Baligh)", "تَشْبِيْهٌ مُؤَكَّدٌ (Mu'akkad)", "تَشْبِيْهٌ مُرْسَلٌ مُفَصَّلٌ (Mursal Mufashshal)", "تَشْبِيْهٌ مُجْمَلٌ (Mujmal)"],
+                correct: 2
+            },
+            {
+                sentence: "أَنْتَ نَجْمٌ فِي الرِّفْعَةِ وَالضِّيَاءِ",
+                trans: "Artinya: \"Engkau adalah bintang dalam ketinggian & cahaya\" (Adat dibuang, Wajh ada)",
+                options: ["تَشْبِيْهٌ مُؤَكَّدٌ مُفَصَّلٌ (Mu'akkad Mufashshal)", "تَشْبِيْهٌ مُرْسَلٌ (Mursal)", "تَشْبِيْهٌ بَلِيْغٌ (Baligh)", "تَشْبِيْهٌ ضِمْنِيٌّ (Dhimni)"],
+                correct: 0
+            },
+            {
+                sentence: "الوَقْتُ كَالسَّيْفِ",
+                trans: "Artinya: \"Waktu itu bagaikan pedang\" (Adat ada, Wajh Syabah dibuang)",
+                options: ["تَشْبِيْهٌ بَلِيْغٌ (Baligh)", "تَشْبِيْهٌ مُفَصَّلٌ (Mufashshal)", "تَشْبِيْهٌ مُرْسَلٌ مُجْمَلٌ (Mursal Mujmal)", "تَشْبِيْهٌ ضِمْنِيٌّ (Dhimni)"],
+                correct: 2
+            },
+            {
+                sentence: "الكِتَابُ صَدِيْقٌ",
+                trans: "Artinya: \"Buku adalah sahabat\" (Hanya Musyabbah & Musyabbah Bih)",
+                options: ["تَشْبِيْهٌ مُرْسَلٌ (Mursal)", "تَشْبِيْهٌ مُفَصَّلٌ (Mufashshal)", "تَشْبِيْهٌ بَلِيْغٌ (Baligh)", "تَشْبِيْهٌ تَمْثِيْلِيٌّ (Tamtsil)"],
+                correct: 2
+            }
+        ];
+        let g2Idx = 0;
+
+        function loadGame2() {
+            const q = game2Data[g2Idx];
+            document.getElementById('g2-progress').innerText = `السُّؤَالُ ${g2Idx + 1} / ${game2Data.length}`;
+            document.getElementById('g2-sentence').innerText = q.sentence;
+            document.getElementById('g2-trans').innerText = q.trans;
+            document.getElementById('g2-feedback').classList.add('hidden');
+
+            const optBox = document.getElementById('g2-options');
+            optBox.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "pixar-btn btn-blue py-3.5 px-4 font-bold text-base text-center";
+                btn.innerText = opt;
+                btn.onclick = () => checkGame2(i);
+                optBox.appendChild(btn);
+            });
+        }
+
+        function checkGame2(idx) {
+            const q = game2Data[g2Idx];
+            const fb = document.getElementById('g2-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            if (idx === q.correct) {
+                playSound('success');
+                addScore(10);
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                fb.innerText = `🌟 أَحْسَنْتَ! Benar sekali: ${q.options[idx]} (+10 Poin)`;
+                setTimeout(() => {
+                    g2Idx = (g2Idx + 1) % game2Data.length;
+                    loadGame2();
+                }, 1600);
+            } else {
+                playSound('error');
+                fb.classList.add('bg-rose-100', 'text-rose-900');
+                fb.innerText = `🤔 Coba lagi! Periksa apakah ada Adat Tasybih (كَـ) atau Wajh Syabah di kalimat tersebut.`;
+            }
+        }
+
+        // --- GIM 3: مُرَكِّبُ الجُمَلِ البَلَاغِيَّةِ ---
+        const game3Data = [
+            {
+                clue: "رَكِّبْ تَشْبِيْهًا مُرْسَلًا مُفَصَّلًا — Susun kalimat: \"Zaid seperti singa dalam keberanian\":",
+                correctOrder: ["زَيْدٌ", "كَالأَسَدِ", "فِي", "الشَّجَاعَةِ"],
+                scrambled: ["الشَّجَاعَةِ", "زَيْدٌ", "فِي", "كَالأَسَدِ"]
+            },
+            {
+                clue: "رَكِّبْ تَشْبِيْهًا بَلِيْغًا — Susun kalimat Tasybih Baligh: \"Ilmu adalah cahaya\":",
+                correctOrder: ["العِلْمُ", "نُوْرٌ"],
+                scrambled: ["نُوْرٌ", "العِلْمُ"]
+            },
+            {
+                clue: "رَكِّبْ تَشْبِيْهًا مُرْسَلًا مُجْمَلًا — Susun kalimat: \"Waktu itu bagaikan pedang\":",
+                correctOrder: ["الوَقْتُ", "كَالسَّيْفِ"],
+                scrambled: ["كَالسَّيْفِ", "الوَقْتُ"]
+            },
+            {
+                clue: "رَكِّبْ تَشْبِيْهًا مُرْسَلًا مُفَصَّلًا — Susun kalimat: \"Wajahnya bagai purnama dalam keindahan\":",
+                correctOrder: ["وَجْهُهُ", "كَالبَدْرِ", "فِي", "الجَمَالِ"],
+                scrambled: ["فِي", "كَالبَدْرِ", "الجَمَالِ", "وَجْهُهُ"]
+            }
+        ];
+        let g3Idx = 0;
+        let g3Selected = [];
+
+        function loadGame3() {
+            const q = game3Data[g3Idx];
+            g3Selected = [];
+            document.getElementById('g3-progress').innerText = `السُّؤَالُ ${g3Idx + 1} / ${game3Data.length}`;
+            document.getElementById('g3-clue').innerText = q.clue;
+            document.getElementById('g3-feedback').classList.add('hidden');
+            renderGame3Slots();
+        }
+
+        function renderGame3Slots() {
+            const q = game3Data[g3Idx];
+            const ansBox = document.getElementById('g3-answer-box');
+            const bankBox = document.getElementById('g3-bank');
+
+            if (g3Selected.length === 0) {
+                ansBox.innerHTML = `<span class="text-slate-400 text-sm">اِضْغَطْ عَلَى الكَلِمَاتِ فِي الأَسْفَلِ لِتَرْتِيْبِ الجُمْلَةِ...</span>`;
+            } else {
+                ansBox.innerHTML = '';
+                g3Selected.forEach((word, idx) => {
+                    const chip = document.createElement('button');
+                    chip.className = "word-chip font-arab-classic text-2xl md:text-3xl font-bold bg-emerald-500 text-white px-5 py-2.5 rounded-2xl";
+                    chip.innerText = word;
+                    chip.onclick = () => {
+                        playSound('click');
+                        g3Selected.splice(idx, 1);
+                        renderGame3Slots();
+                    };
+                    ansBox.appendChild(chip);
+                });
+            }
+
+            bankBox.innerHTML = '';
+            q.scrambled.forEach((word) => {
+                const isUsed = g3Selected.includes(word);
+                const btn = document.createElement('button');
+                btn.disabled = isUsed;
+                btn.className = `word-chip font-arab-classic text-2xl md:text-3xl font-bold px-5 py-3 rounded-2xl border-2 ${
+                    isUsed 
+                    ? 'bg-slate-200 text-slate-400 border-slate-200 opacity-50 cursor-not-allowed' 
+                    : 'bg-white text-slate-800 border-emerald-300 hover:bg-emerald-50 cursor-pointer'
+                }`;
+                btn.innerText = word;
+                btn.onclick = () => {
+                    playSound('click');
+                    g3Selected.push(word);
+                    renderGame3Slots();
+                };
+                bankBox.appendChild(btn);
+            });
+        }
+
+        function resetGame3Current() {
+            playSound('click');
+            g3Selected = [];
+            document.getElementById('g3-feedback').classList.add('hidden');
+            renderGame3Slots();
+        }
+
+        function checkGame3() {
+            const q = game3Data[g3Idx];
+            const fb = document.getElementById('g3-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            const isCorrect = JSON.stringify(g3Selected) === JSON.stringify(q.correctOrder);
+            if (isCorrect) {
+                playSound('success');
+                addScore(15);
+                fb.classList.add('bg-emerald-100', 'text-emerald-900');
+                fb.innerHTML = `🏆 رَائِعٌ جِدًّا! Susunan yang benar adalah: <span class="font-arab-classic text-2xl">${q.correctOrder.join(' ')}</span> (+15 Poin)`;
+                setTimeout(() => {
+                    g3Idx = (g3Idx + 1) % game3Data.length;
+                    loadGame3();
+                }, 1800);
+            } else {
+                playSound('error');
+                fb.classList.add('bg-rose-100', 'text-rose-900');
+                fb.innerText = `⚠️ Susunan belum tepat. Mulailah dari Musyabbah -> Adat -> Musyabbah Bih -> Wajh Syabah.`;
+            }
+        }
+
+        // ==================== QUIZ LOGIC (5 SOAL PG, 4 JAWABAN) ====================
+        const quizQuestions = [
+            {
+                question: "١. فِي عِلْمِ البَلَاغَةِ، يُسَمَّى الرُّكْنَانِ الأَسَاسِيَّانِ بِـ (طَرَفَيِ التَّشْبِيْهِ) — Dalam ilmu Balaghah, dua rukun pokok Tasybih yang tidak boleh dibuang keduanya disebut Tharafay at-Tasybih, yaitu:",
+                options: [
+                    "أَدَاةُ التَّشْبِيْهِ وَوَجْهُ الشَّبَهِ (Adat Tasybih & Wajh Syabah)",
+                    "المُشَبَّهُ وَالمُشَبَّهُ بِهِ (Musyabbah & Musyabbah Bih)",
+                    "المُشَبَّهُ وَأَدَاةُ التَّشْبِيْهِ (Musyabbah & Adat Tasybih)",
+                    "المُشَبَّهُ بِهِ وَوَجْهُ الشَّبَهِ (Musyabbah Bih & Wajh Syabah)"
+                ],
+                correct: 1,
+                explanation: "المُشَبَّهُ وَالمُشَبَّهُ بِهِ هُمَا طَرَفَا التَّشْبِيْهِ — Musyabbah dan Musyabbah Bih adalah dua rukun pokok utama yang wajib ada dalam setiap Tasybih."
+            },
+            {
+                question: "٢. تَأَمَّلِ الجُمْلَةَ: (العِلْمُ نُوْرٌ فِي الهِدَايَةِ) — Perhatikan kalimat \"Ilmu adalah cahaya dalam memberi petunjuk\". Karena Adat Tasybih dibuang namun Wajh Syabah disebutkan, maka disebut:",
+                options: [
+                    "تَشْبِيْهٌ مُرْسَلٌ (Tasybih Mursal)",
+                    "تَشْبِيْهٌ مُجْمَلٌ (Tasybih Mujmal)",
+                    "تَشْبِيْهٌ مُؤَكَّدٌ (Tasybih Mu'akkad)",
+                    "تَشْبِيْهٌ بَلِيْغٌ (Tasybih Baligh)"
+                ],
+                correct: 2,
+                explanation: "حُذِفَتْ مِنْهُ أَدَاةُ التَّشْبِيْهِ — Tasybih yang dibuang adat tasybihnya (kata penghubungnya) disebut Tasybih Mu'akkad."
+            },
+            {
+                question: "٣. مَا هُوَ التَّعْرِيْفُ الصَّحِيْحُ لِلتَّشْبِيْهِ البَلِيْغِ؟ — Manakah pengertian yang tepat untuk Tasybih Baligh?",
+                options: [
+                    "مَا ذُكِرَتْ فِيْهِ الأَرْكَانُ الأَرْبَعَةُ (Disebutkan keempat rukunnya)",
+                    "مَا حُذِفَتْ مِنْهُ أَدَاةُ التَّشْبِيْهِ وَوَجْهُ الشَّبَهِ مَعًا (Dibuang Adat Tasybih dan Wajh Syabah sekaligus)",
+                    "مَا حُذِفَ مِنْهُ وَجْهُ الشَّبَهِ فَقَطْ (Dibuang Wajh Syabahnya saja)",
+                    "مَا اسْتُعْمِلَتْ فِيْهِ أَدَاةُ (كَـ) أَوْ (كَأَنَّ) (Menggunakan huruf penyerupa كَـ atau كَأَنَّ)"
+                ],
+                correct: 1,
+                explanation: "التَّشْبِيْهُ البَلِيْغُ هُوَ مَا حُذِفَتْ مِنْهُ الأَدَاةُ وَوَجْهُ الشَّبَهِ مَعًا — Tasybih Baligh membuang Adat dan Wajh Syabah sekaligus (contoh: الأُمُّ مَدْرَسَةٌ)."
+            },
+            {
+                question: "٤. فِي قَوْلِنَا: (زَيْدٌ كَالبَحْرِ) — Pada ungkapan \"Zaid bagaikan lautan\", Wajh Syabah (sifat persamaannya) tidak disebutkan. Dilihat dari dibuangnya Wajh Syabah, ini disebut:",
+                options: [
+                    "تَشْبِيْهٌ مُفَصَّلٌ (Tasybih Mufashshal)",
+                    "تَشْبِيْهٌ مُؤَكَّدٌ (Tasybih Mu'akkad)",
+                    "تَشْبِيْهٌ مُجْمَلٌ (Tasybih Mujmal)",
+                    "تَشْبِيْهٌ ضِمْنِيٌّ (Tasybih Dhimni)"
+                ],
+                correct: 2,
+                explanation: "التَّشْبِيْهُ الَّذِي حُذِفَ مِنْهُ وَجْهُ الشَّبَهِ يُسَمَّى مُجْمَلًا — Tasybih yang dibuang wajh syabahnya disebut Tasybih Mujmal (global)."
+            },
+            {
+                question: "٥. أَيٌّ مِنَ الأَمْثِلَةِ التَّالِيَةِ يُمَثِّلُ التَّشْبِيْهَ المُرْسَلَ المُفَصَّلَ؟ — Manakah contoh berikut yang merupakan Tasybih Mursal Mufashshal (lengkap menyebutkan Adat dan Wajh Syabah)?",
+                options: [
+                    "الجَهْلُ ظَلَامٌ (Kebodohan adalah kegelapan)",
+                    "أَنْتَ نَجْمٌ (Engkau adalah bintang)",
+                    "مُحَمَّدٌ كَالأَسَدِ (Muhammad seperti singa)",
+                    "المُؤْمِنُ كَالنَّخْلَةِ فِي النَّفْعِ (Orang mukmin bagaikan pohon kurma dalam manfaatnya)"
+                ],
+                correct: 3,
+                explanation: "Pilihan D memuat keempat rukun secara lengkap: Musyabbah (المُؤْمِنُ), Adat (كَـ), Musyabbah Bih (النَّخْلَةِ), dan Wajh Syabah (فِي النَّفْعِ)."
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScoreCount = 0;
+        let quizAnswered = false;
+        let quizInitialized = false;
+
+        function renderQuizQuestion() {
+            quizInitialized = true;
+            quizAnswered = false;
+            const q = quizQuestions[currentQuizIdx];
+
+            document.getElementById('quiz-badge').innerText = `السُّؤَالُ ${currentQuizIdx + 1} مِنْ ${quizQuestions.length}`;
+            document.getElementById('quiz-question').innerText = q.question;
+            document.getElementById('quiz-explanation').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optContainer = document.getElementById('quiz-options');
+            optContainer.innerHTML = '';
+
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-opt-btn text-right p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50 transition flex items-center gap-3 shadow-sm cursor-pointer";
+                btn.innerHTML = `
+                    <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-pixar font-bold flex items-center justify-center flex-shrink-0">${letters[idx]}</span>
+                    <span class="font-semibold text-slate-800 text-sm md:text-base">${opt}</span>
+                `;
+                btn.onclick = () => selectQuizAnswer(idx, btn);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function selectQuizAnswer(selectedIdx, btnElement) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[currentQuizIdx];
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach((b, idx) => {
+                b.classList.remove('hover:border-blue-400', 'hover:bg-blue-50');
+                if (idx === q.correct) {
+                    b.classList.remove('border-slate-200', 'bg-white');
+                    b.classList.add('border-emerald-500', 'bg-emerald-50');
+                    b.querySelector('span:first-child').classList.replace('bg-slate-100', 'bg-emerald-500');
+                    b.querySelector('span:first-child').classList.replace('text-slate-700', 'text-white');
+                }
+            });
+
+            const expBox = document.getElementById('quiz-explanation');
+            expBox.classList.remove('hidden');
+
+            if (selectedIdx === q.correct) {
+                playSound('success');
+                quizScoreCount++;
+                addScore(20);
+                expBox.innerHTML = `<b class="text-emerald-700">✅ إِجَابَةٌ صَحِيْحَةٌ! Jawaban Benar! (+20 Poin)</b><br>${q.explanation}`;
+            } else {
+                playSound('error');
+                btnElement.classList.remove('border-slate-200', 'bg-white');
+                btnElement.classList.add('border-rose-500', 'bg-rose-50');
+                btnElement.querySelector('span:first-child').classList.replace('bg-slate-100', 'bg-rose-500');
+                btnElement.querySelector('span:first-child').classList.replace('text-slate-700', 'text-white');
+                expBox.innerHTML = `<b class="text-rose-700">❌ إِجَابَةٌ غَيْرُ صَحِيْحَةٍ. Jawaban Kurang Tepat.</b><br>${q.explanation}`;
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerHTML = currentQuizIdx === quizQuestions.length - 1 
+                ? `عَرْضُ النَّتِيْجَةِ (Lihat Hasil Akhir) <i class="fas fa-flag-checkered mr-2"></i>` 
+                : `السُّؤَالُ التَّالِي (Soal Berikutnya) <i class="fas fa-arrow-left mr-2"></i>`;
+        }
+
+        function nextQuizQuestion() {
+            playSound('click');
+            if (currentQuizIdx < quizQuestions.length - 1) {
+                currentQuizIdx++;
+                renderQuizQuestion();
+            } else {
+                playSound('win');
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('quiz-badge').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+
+                const finalScore = quizScoreCount * 20;
+                document.getElementById('quiz-final-score').innerText = finalScore;
+                document.getElementById('quiz-final-detail').innerText = `أَجَبْتَ صَحِيْحًا عَنْ ${quizScoreCount} مِنْ ${quizQuestions.length} • Kamu menjawab benar ${quizScoreCount} dari ${quizQuestions.length} soal`;
+            }
+        }
+
+        function restartQuiz() {
+            playSound('click');
+            currentQuizIdx = 0;
+            quizScoreCount = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-badge').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        // Initialize Lab on load
+        window.onload = function() {
+            renderLab();
+        };
+    </script>
+</body>
+</html>
